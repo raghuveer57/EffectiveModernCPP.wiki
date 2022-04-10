@@ -2,7 +2,7 @@
 
 ### Case 1: 
 Param type is a reference or a pointer but not a universal reference
--   If `expr` type is `ref` then ignore the ref part while determing `T`.
+-   If `expr` type is `ref` then ignore the ref part while determining `T`.
 -   Then pattern match `expr's` type against `ParamType` to determine `T`
 
 ### Case 2: 
@@ -65,5 +65,24 @@ auto resetV = [&v](const auto& newValue){ v = newValue;};
 resetV({1,2,3});
 ```
 ### Things to remember
-- auto type deduction is usually the same as template type deduction, but auto type deduction assumes that a braced initializer represents a std::initial izer_list, and template type deduction doesn’t.
+- auto type deduction is usually the same as template type deduction, but auto type deduction assumes that a braced initializer represents a std::initializer_list, and template type deduction doesn’t.
 - auto in a function return type or a lambda parameter implies template type deduction, not auto type deduction.( these are allowed from C++14 onwards )
+
+# Understanding decltype
+Given a name or an expression, decltype tells you the name's or expression's type.
+The results are fairly obvious with few exceptions.
+Example: If we have a boolean vector, when the elements are accessed with `[]` operator, it returns a reference to a new object instead of a boolean reference.
+
+Suppose if we are writing a template function that takes a container and an index, and returns the container element at index type after performing authentication, below are the following things to be considered when writing such a function
+- functions returning auto type employ template type deduction, i.e., if we are returning a reference, the reference-ness is ignored.
+- If we want the function to return the same type as the return expression, use `decltype(auto)` as the return type.
+- Use `Universal Reference` to bind lvalue and rvalue parameters.And use `std::forward<T>()` to return.
+
+```
+template<typename Container, typename Index>
+decltype(auto) authAccess( Container&& c, Index i)
+{
+   authenticateUser();
+   return std::forward<Container>(c)[i];
+}
+```

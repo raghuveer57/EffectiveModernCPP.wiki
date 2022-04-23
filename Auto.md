@@ -1,0 +1,1 @@
+## Prefer auto to explicit type declarations

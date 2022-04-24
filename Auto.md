@@ -17,3 +17,17 @@
    auto sz = v.size() // so's type is std::vector<int>::size_type
 ``` 
 > The actual return type for size() is `std::vector<int>::size_type` and using unsigned in this case is incorrect when on 64 bit machines
+* Another example is with unordered map
+```
+std::unordered_map<std::string, int> m;
+for( const std::pair<std::string, int>& p : m)
+{
+  //do something with p
+}
+```
+> The above code looks alright, but the underlying type for the pair should be <const std::string, int> since the key is constant. And when we use the above syntax, temporary objects are created/destroyed to match with the declared type, thus resulting in a performance hit. These kind of situations can be easily autoed away.
+* Refactoring becomes easier when we use auto, since the function calls need not be replaced when changing the return types.
+
+## Things to remember
+* auto variables must be initialised, are generally immune to type mismatches that can lead to portability or efficiency problems, can ease the process of refactoring, and typically require less tying that variables with explicitly specified types.
+* auto-typed variables are subject to the pitfalls described in items 2 and 6 ( i.e. std::initializer_list and vector<bool>[])

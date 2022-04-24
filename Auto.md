@@ -9,5 +9,5 @@
                       const std::unique_ptr<Widget>& p2)
                      { return *p1 < *p2; };
 ```
-> It is important to understand that using function object here is not as same as using auto. auto = type of the closure. function object =          instantiation of std::function() which uses more memory and is certain to be slower than auto.
+> It is important to understand that using function object here is not as same as using auto. `auto = type of the closure` or `function object = instantiation of std::function()` which uses more memory and is certain to be slower than auto.
 * test

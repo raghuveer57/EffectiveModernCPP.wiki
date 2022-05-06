@@ -31,3 +31,5 @@ for( const std::pair<std::string, int>& p : m)
 ## Things to remember
 * auto variables must be initialised, are generally immune to type mismatches that can lead to portability or efficiency problems, can ease the process of refactoring, and typically require less typing than variables with explicitly specified types.
 * auto-typed variables are subject to the pitfalls described in items 2 and 6 ( i.e. std::initializer_list and boolean vector<bool>[])
+
+# Use the explicitly typed initializer when auto deduces undesired types ( Item 6)
